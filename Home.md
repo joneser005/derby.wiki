@@ -11,9 +11,13 @@ Run your pack's pinewood derby from your computer.  Control everything via smart
 
 #Screenshots
 Title page: https://flic.kr/p/rE6Nr4
+
 Run results: https://flic.kr/p/qzD4WF
+
 Race results: https://flic.kr/p/qRUujX
+
 Project it!  https://flic.kr/p/qRuhPp
+
 Control the race wherever you are!  https://flic.kr/p/qRk8zM
 
 ##Features
