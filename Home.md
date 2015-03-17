@@ -10,8 +10,11 @@ v1.1 Jan 2015
 Run your pack's pinewood derby from your computer.  Control everything via smartphone or tablet (or computer).
 
 #Screenshots
-https://flic.kr/p/rE6Nr4
-
+Title page: https://flic.kr/p/rE6Nr4
+Run results: https://flic.kr/p/qzD4WF
+Race results: https://flic.kr/p/qRUujX
+Project it!  https://flic.kr/p/qRuhPp
+Control the race wherever you are!  https://flic.kr/p/qRk8zM
 
 ##Features
 * Spectators can follow along on any html5-capable device
