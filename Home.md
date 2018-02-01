@@ -3,13 +3,12 @@ Cub Scout Pinewood Derby Event Runner
 Robb Jones
 
 v1 November 2013-January 2014
-
 v1.1 Jan 2015
 
-#Overview
+# Overview
 Run your pack's pinewood derby from your computer.  Control everything via smartphone or tablet (or computer).
 
-#Screenshots
+# Screenshots
 Title page: https://flic.kr/p/rE6Nr4
 
 Run results: https://flic.kr/p/qzD4WF
@@ -30,10 +29,10 @@ Control the race wherever you are!  https://flic.kr/p/qRk8zM
 * Option to cycle thru results, suitable for projection screens
 * Integrates with electronic race track scoreboard
 
-##Technology Stack - January 2015
-* Python 2.7.3
-* Django 1.7
-* Tornado 3.1.1
+##Technology Stack - January 2018
+* Python 3.6
+* Django 2.0
+* Tornado 4.5.1
 * jQuery
 * SQLite
 
