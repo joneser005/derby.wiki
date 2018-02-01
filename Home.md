@@ -62,8 +62,8 @@ Control the race wherever you are!  https://flic.kr/p/qRk8zM
     Race Observer http://{host}/runner/race/current/standings
     Race Control http://{host}/runner/race/current/control/ 
     Race Admin http://{host}/admin/runner/ 
-    Login as ‘registrar’ to manage racer registration.
-    Login as ‘robb’ to run the race
+    Login as ‘registration’ to manage racer registration (set up in db first)
+    Login as ‘control’ to run the race (set up in db first)
     Login as ‘guest’ (or don’t login) to look at data in the admin screens
 
 ## Maintainer Notes and Procedures
