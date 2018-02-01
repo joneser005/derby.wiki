@@ -4,6 +4,7 @@ Robb Jones
 
 v1 November 2013-January 2014
 v1.1 Jan 2015
+Jan 2018
 
 # Overview
 Run your pack's pinewood derby from your computer.  Control everything via smartphone or tablet (or computer).
@@ -19,7 +20,7 @@ Project it!  https://flic.kr/p/qRuhPp
 
 Control the race wherever you are!  https://flic.kr/p/qRk8zM
 
-##Features
+## Features
 * Spectators can follow along on any html5-capable device
 * Racer registrations done electronically via any html5-capable device that has a camera
 * Race car photo auto-crops
@@ -29,14 +30,14 @@ Control the race wherever you are!  https://flic.kr/p/qRk8zM
 * Option to cycle thru results, suitable for projection screens
 * Integrates with electronic race track scoreboard
 
-##Technology Stack - January 2018
+## Technology Stack - January 2018
 * Python 3.6
 * Django 2.0
 * Tornado 4.5.1
 * jQuery
 * SQLite
 
-##Pinewood Derby Event Checklist
+## Pinewood Derby Event Checklist
 - Order trophies from Fond Memories (at least 2 weeks out)
 - Get participation ribbons or patches
 - Get placement medals
@@ -56,7 +57,7 @@ Control the race wherever you are!  https://flic.kr/p/qRk8zM
 -- Pack finals - top finisher from each rank + a wild card*
 - Bring your smartphone/tablet/laptop to follow along!
 
-##Application Entry Points
+## Application Entry Points
     Application home http://{host}/runner/
     Race Observer http://{host}/runner/race/current/standings
     Race Control http://{host}/runner/race/current/control/ 
@@ -65,7 +66,7 @@ Control the race wherever you are!  https://flic.kr/p/qRk8zM
     Login as ‘robb’ to run the race
     Login as ‘guest’ (or don’t login) to look at data in the admin screens
 
-##Maintainer Notes and Procedures
+## Maintainer Notes and Procedures
 >
 https://github.com/joneser005/derby
 Server startup/shutdown
@@ -76,14 +77,13 @@ Login the race runner
 
 ##Installation
 >
-Python 2.7 or 3.0
-Django 1.7
-pip install pyserial
-Install Tornado 3.1.1
+Python 3.5+
+Django 2.0
+pip install -r requirements.txt
 
-##Race setup
-###Computer system
-####Database prep
+## Race setup
+### Computer system
+#### Database prep
 >
 Make sure test data is deleted or otherwise out of the way
 Seed Person, Racer with any values known ahead of time to reduce data-entry at registration.
@@ -98,37 +98,10 @@ help = 'Seeds or reseeds a Race using a RaceGroup'
 Call again before/during the Race if new Racers are added
 Race cannot have more lanes than racers.  Use fewer lanes.  In this case, if racers are added later (and not sure that is even possible), they will continue to use the same number of lanes defined for the race.
 
-##TODO
-- DONE Option to randomize racer order
-- DONE Race runner car swap function is broken with the tumbler algo.
-- DONE Admin > Racer: Allow for null pictures (to use default).  
-- Admin > Racer: Make choice of Name suggestion vs. Name clearer, or better, the selected suggestion (if selected) populate the Name field.
-- DONE Admin > Racer: On save, gets an error saying the Name value already exists (does not) CND
-- DONE Admin > Racer: Bad/missing images break the Racer list screen ⇒  If this happens, update missing values to racers/default-image.png
-- DONE Add racer id to the Racer admin screen
-- DONE Finish the mock track result class (and revert the reference to the production class)
-- Allow multiple lane iterations (i.e. # Runs = # Racers * n    where # Racers > lane ct)
-- Update README
-- Admin functions/reports:
-- DONE seed.py {race_id} [reset] (for 2016: Could use some optimization)
-- DONE simulate.py {race_id} - type ‘confirm’ to confirm
-- DONE Print list of races:        python manage.py print races
-- DONE Print race results:        python manage.py print racerResults {race_id} [racer_id] [summary]
-- DONE Print lane assignments:    python manage.py print laneAssignments {race_id}
-- DONE Print Run results:        python manage.py print laneResults {race_id}
-- DONE Print Racer/Run matrix:    python manage.py print racerRunMatrix {race_id}
-- DONE Implement reports.printPrettyStandings(self, race)  (just use the web version - no printing)
-scoreSheet {race_id}
-- fallbackScoreSheet {race_id}  (print by Rank)
-- page break logic for ‘print results’ report, above
-- Switch to https, http://stackoverflow.com/questions/20636145/tornado-ssl-certs 
-- Ability to replay a race based on logged track results
-- Registration SOP (below)
-- Race runner SOP (below)
-- Public how-to-connect sheet
-- Modularize race track comm code
+## TODO
+See Github Issues list
 
-##Terms used in the system
+## Terms used in the system
 - A Person is a human.  A Person can have one or more Racers (say, if they are also racing last year’s car in the open division)
 - A Racer is a derby car.  Racers is the pool of *all* Racers.  It is up to the reader to distinguish the term ‘Racers’ from the plural form of ‘Racer’ :-)
 - An Event is (for example) ‘Pinewood Derby Jan 2015’.  And Event has many Races.
@@ -136,12 +109,15 @@ scoreSheet {race_id}
 - A Run is one set of Racers racing down the track.  A Run has many RunPlaces, equal in number to the number of lanes the track supports or are in use (that is, in case we only use lanes 1-5 on a 6-lane track because (say) a lane is unusable).
 - A RunPlace ties a Racer and their time-to-finish to a track lane within a Run.
 
-##Registration SOP
+## Registration SOP
 >
 Access the Registration page here: http://192.168.1.3/admin/runner/  Log in as username=’registration’.  This may already be done for you.
 Registration is interested in three links: ‘Persons’ and ‘Racers’, and ‘Groups’
 >
-Verify the Person exists.  Hit the Persons link, then find the Person you are registering.  Optional filter at right side of screen.  If they aren’t in the system, record their name and rank.  Don’t worry about their picture, the system doesn’t support that at this time.  This screenshot shows the list of Persons, filtered by rank=Bear.  Add a person by clicking the ‘Add person +’ button on the right-hand side of the screen.
+Follow the Racers link or click the add button next to Racers.
+If the Person does not exist, add then via the link provided.
+Provide a car name.
+Select 'Choose file...' for picture.  Mobile devices will prompt you for an image source - choose a camera app.
 >
 Inspect the car, must meet district standards.  Key checks:
 Wheels must use pre-cut axle slots.
@@ -163,17 +139,17 @@ Write the racer’s ID number on the bottom of the car with a sharpie.  This num
 Add the Racer to the relevant Group(s).  You will probably see three Groups, something along the lines of: ‘Cub Primary’ or ‘Open Division’.  Add the new Racer to Group(s) as appropriate.
 Send the Racer car to the race staging area.
 
-##Race Runner SOP
+## Race Runner SOP
 Admin: Seed Race, set Currents.  Note initial Current.run must belong to Current.race.
 Go to the Race Control page, requires admin login.  http://192.168.1.3/runner/race/current/control/ 
 
 Click/tap the blue header of the current Run to begin listening for track results for 30 seconds.  A count-down is displayed so you always know when it is listening for results.
 If the program times out waiting for a result, simply click/tap again when ready to begin listening for another 30 seconds.
 You cannot cancel a listen cycle - just wait for it to timeout.
-If a Run needs to be re-run, an admin needs to change the Current record to point to the desired Run.  There isn’t a way to do this directly from the runner screen (above) at this time.
+If a Run needs to be re-run, an admin needs to change the Current record to point to the desired Run.  There isn’t a way to do this directly from the runner screen (above) at this time.  This feature is planned for a future release.
 Once results are received, you should see them on the runner screen, and the next Run will turn green to indicate it is now the current run.
-If the other screens (e.g. projector) aren’t updating, you can hit the ‘Broadcast refresh’ button.  This button exists more for debugging purposes, but might help if screens didn’t somehow get the refresh signal.  Also note older web browsers (those that don’t support html5) won’t receive the auto-refresh signal.  This issue would probably be limited to out of date computer systems and old phones/tablets.
 
+Update below ip address & embed QR code for the URL, then print a few copies.  Registrars can replace 'runner' with 'admin' then log in as 'registration'.
 >
 Pack 180 Pinewood Derby
 Follow along on your own device!
